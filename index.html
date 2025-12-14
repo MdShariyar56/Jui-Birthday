@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Birthday Gift Card</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg1: #a91a8c;
+        --bg2: #edad9c;
+        --bgCard1: #f3eff1;
+        --bgCard2: #fac4dd;
+        --accent: #ff6b6b;
+        --muted: #555;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+        padding: 20px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .confetti {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: #fff;
+        opacity: 0.8;
+        top: -10px;
+        animation: fall 5s linear infinite;
+        border-radius: 50%;
+      }
+
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+        }
+        100% {
+          transform: translateY(1000px) rotate(360deg);
+        }
+      }
+
+      .card-wrap {
+        width: 100%;
+        max-width: 760px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card {
+        background: linear-gradient(135deg, var(--bgCard1), #fff0f5);
+        border-radius: 24px;
+        padding: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, opacity 0.5s ease;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card.decor {
+        background: linear-gradient(135deg, var(--bgCard2), #ffdce6);
+        display: none;
+        color: #333;
+        padding: 25px 30px;
+        border-radius: 24px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .card.decor div {
+        background: linear-gradient(120deg, #ffdde1, #ffe6f0);
+        padding: 15px;
+        border-radius: 18px;
+      }
+
+      .left {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .logo {
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: var(--accent);
+        font-size: 24px;
+      }
+      .hero {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .balloon {
+        width: 120px;
+        height: 120px;
+        flex: 0 0 120px;
+        background: linear-gradient(180deg, #ffb6c1, #ff6b91);
+        border-radius: 50%;
+        box-shadow: inset -6px -6px 16px rgba(255, 255, 255, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        color: white;
+        font-size: 36px;
+        overflow: hidden;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #d61a6a;
+      }
+      p.lead {
+        margin: 0;
+        color: #555;
+        font-size: 16px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: linear-gradient(120deg, #ffdce6, #ffb6c1);
+      }
+      .to-line {
+        margin-top: 8px;
+        font-weight: 600;
+        color: #333;
+        font-size: 16px;
+        background: linear-gradient(120deg, #ffcce0, #ffa1c1);
+        padding: 6px 10px;
+        border-radius: 10px;
+      }
+      .to-line span {
+        color: var(--accent);
+      }
+
+      .message {
+        padding: 18px;
+        border-radius: 16px;
+        background: linear-gradient(120deg, #ffe6f0, #ffdce6);
+        border: 1px dashed #ffb6c1;
+        margin-top: 12px;
+        display: block;
+      }
+      .message p {
+        margin: 0;
+        color: #222;
+        line-height: 1.5;
+        font-size: 15px;
+      }
+
+      .note {
+        font-size: 14px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .show-btn {
+        display: block;
+        margin: 15px auto;
+        padding: 10px 24px;
+        font-size: 15px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      .show-btn:hover {
+        background: #ff3b3b;
+      }
+
+      @media (max-width: 500px) {
+        .balloon {
+          width: 100px;
+          height: 100px;
+          font-size: 28px;
+        }
+        p.lead,
+        .to-line {
+          font-size: 14px;
+          padding: 5px 8px;
+        }
+        .message p {
+          font-size: 14px;
+        }
+        .show-btn {
+          padding: 8px 20px;
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .hero {
+          flex-direction: column;
+          align-items: center;
+        }
+        .balloon {
+          width: 90px;
+          height: 90px;
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "%";
+        confetti.style.backgroundColor = `hsl(${
+          Math.random() * 360
+        }, 80%, 70%)`;
+        confetti.style.animationDuration = 3 + Math.random() * 4 + "s";
+        confetti.style.width = confetti.style.height =
+          6 + Math.random() * 6 + "px";
+        document.body.appendChild(confetti);
+      }
+
+      function showCard2() {
+        document.getElementById("card2").style.display = "block";
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    </script>
+
+    <div class="card-wrap">
+      <div class="card left" role="region" aria-label="Gift card">
+        <div class="logo">🎁 শুভ জন্মদিন, প্রিয়! 💌</div>
+        <div class="hero">
+          <div class="balloon">
+            <img
+              src="https://i.ibb.co/bMYhzyxt/1765739621167.jpg"
+              alt="Birthday Image"
+              style="width: 100%; height: 100%; border-radius: 40%"
+            />
+          </div>
+
+          <div>
+            <p class="to-line">প্রিয় এই কার্ডটি তোমার জন্য,</p>
+            <div class="to-line font-weight:600;">
+              প্রেরক : <span id="fromName">মোঃ শারিয়ার কবির</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="message" id="messagePanel">
+          <p id="messageText">
+            প্রিয় <strong>জুই!</strong><br /><br />
+            🌸✨ তুমি এমন একজন মানুষ, যার উপস্থিতিতেই চারপাশটা একটু বেশি সুন্দর
+            লাগে। তোমার হাসি আর সহজ সরল মন অনেক মুহূর্তকে আলোকিত করে তোলে। এই
+            বিশেষ দিনটি তোমার জীবনে নিয়ে আসুক সুখ, শান্তি আর অসংখ্য সুন্দর
+            স্মৃতি। সব সময় এমনই থেকো—স্বচ্ছ, প্রাণবন্ত আর নিজের মতো করে। 💐😊
+          </p>
+        </div>
+
+        <p class="note">এই কার্ডটি শারিয়ার-এর পক্ষ থেকে। 💌</p>
+
+        <button class="show-btn" onclick="showCard2()">
+          পরবর্তী কার্ড দেখুন
+        </button>
+      </div>
+
+      <div class="card decor" id="card2" aria-hidden="true">
+        <div
+          style="
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 600;
+            line-height: 1.5;
+            background: linear-gradient(120deg, #ffe6f0, #ffdde1);
+            padding: 15px;
+            border-radius: 18px;
+          "
+        >
+         🌸 শুভ জন্মদিন, <strong>জুই!</strong> 🌸<br />
+আজকের দিনটা পুরোপুরি তোমার, কারণ এই দিনেই তোমার কারণে চারপাশটা আরও একটু সুন্দর হয়ে উঠেছিল। 🎉✨<br />
+এই জন্মদিনে চাই—তোমার মুখে সবসময় সেই চেনা হাসিটা থাকুক 😄,<br />
+তোমার দিনগুলো কাটুক আনন্দ আর ভালো মুহূর্তে 🎈,<br />
+আর তোমার স্বপ্নগুলো ধীরে ধীরে ঠিক তোমার মতো সুন্দরভাবে পূরণ হোক।<br />
+তোমার সহজ মন আর বন্ধুসুলভ স্বভাবটাই তোমাকে সবার কাছে আলাদা করে তোলে। 💛<br />
+সবসময় এমনই হাসিখুশি, প্রাণবন্ত আর নিজের মতো করে থেকো।<br />
+আজকের দিনটা হোক মজা, আড্ডা আর দারুণ সব স্মৃতিতে ভরা।<br />
+✨ শুভ জন্মদিন! 🥳💫
+
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
